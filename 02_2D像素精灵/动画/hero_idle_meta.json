@@ -1,0 +1,19 @@
+{
+  "cell": [
+    48,
+    64
+  ],
+  "body_h": 56,
+  "colors": 24,
+  "dirs": [
+    "down",
+    "up",
+    "right",
+    "left"
+  ],
+  "frames_per_dir": 4,
+  "pivot": [
+    24,
+    63
+  ]
+}
