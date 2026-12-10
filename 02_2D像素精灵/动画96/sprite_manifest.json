@@ -1,0 +1,73 @@
+{
+  "cell": [
+    96,
+    128
+  ],
+  "pivot": [
+    48,
+    120
+  ],
+  "body_h": 112,
+  "colors": 40,
+  "dirs": [
+    "down",
+    "up",
+    "right",
+    "left"
+  ],
+  "fps": 8,
+  "source": "E:/GodotProject/ground/docs/character_art_batch01/approved_style_source.png 的角色与画法",
+  "gulp": "idle 为 4列1行(横排)；walk/run/attack/react 为 4行(方向) x N列(帧)",
+  "items": [
+    {
+      "name": "idle",
+      "file": "idle_4dir.png",
+      "size": [
+        384,
+        128
+      ],
+      "cols": 4,
+      "rows": 1
+    },
+    {
+      "name": "walk",
+      "file": "walk_4dir.png",
+      "size": [
+        576,
+        512
+      ],
+      "cols": 6,
+      "rows": 4
+    },
+    {
+      "name": "run",
+      "file": "run_4dir.png",
+      "size": [
+        576,
+        512
+      ],
+      "cols": 6,
+      "rows": 4
+    },
+    {
+      "name": "attack",
+      "file": "attack_4dir.png",
+      "size": [
+        480,
+        512
+      ],
+      "cols": 5,
+      "rows": 4
+    },
+    {
+      "name": "react",
+      "file": "react_4dir.png",
+      "size": [
+        576,
+        512
+      ],
+      "cols": 6,
+      "rows": 4
+    }
+  ]
+}

@@ -11,3 +11,11 @@ __pycache__/
 *.import
 Thumbs.db
 .DS_Store
+02_2D像素精灵/源图/v4/
+02_2D像素精灵/动画96/*_down_*.png
+02_2D像素精灵/动画96/*_up_*.png
+02_2D像素精灵/动画96/*_right_*.png
+02_2D像素精灵/动画96/*_sheet.png
+02_2D像素精灵/动画96/*_x4.png
+02_2D像素精灵/动画96/*_meta.json
+02_2D像素精灵/源图/

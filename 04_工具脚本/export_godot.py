@@ -32,11 +32,14 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--base-name', default='hero')
     ap.add_argument('--res-path', default='res://Sprites/Player/Hero')
+    ap.add_argument('--w', type=int, default=48, help='单帧宽（48 或 96）')
+    ap.add_argument('--h', type=int, default=64, help='单帧高（64 或 128）')
+    ap.add_argument('--pivot-y', type=int, default=60, help='脚底基线 y')
     args = ap.parse_args()
 
     os.makedirs(args.out, exist_ok=True)
-    W, H = 48, 64
-    manifest = {'frame_size': [W, H], 'pivot': [W // 2, 60],
+    W, H = args.w, args.h
+    manifest = {'frame_size': [W, H], 'pivot': [W // 2, args.pivot_y],
                 'directions': DIRS, 'animations': []}
 
     res_lines = []

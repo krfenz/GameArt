@@ -1,0 +1,178 @@
+{
+  "frame_size": [
+    96,
+    128
+  ],
+  "pivot": [
+    48,
+    120
+  ],
+  "directions": [
+    "down",
+    "up",
+    "right",
+    "left"
+  ],
+  "animations": [
+    {
+      "id": "idle_down",
+      "action": "idle",
+      "dir": "down",
+      "frames": 1,
+      "fps": 2,
+      "loop": true
+    },
+    {
+      "id": "idle_up",
+      "action": "idle",
+      "dir": "up",
+      "frames": 1,
+      "fps": 2,
+      "loop": true
+    },
+    {
+      "id": "idle_right",
+      "action": "idle",
+      "dir": "right",
+      "frames": 1,
+      "fps": 2,
+      "loop": true
+    },
+    {
+      "id": "idle_left",
+      "action": "idle",
+      "dir": "left",
+      "frames": 1,
+      "fps": 2,
+      "loop": true
+    },
+    {
+      "id": "walk_down",
+      "action": "walk",
+      "dir": "down",
+      "frames": 6,
+      "fps": 10,
+      "loop": true
+    },
+    {
+      "id": "walk_up",
+      "action": "walk",
+      "dir": "up",
+      "frames": 6,
+      "fps": 10,
+      "loop": true
+    },
+    {
+      "id": "walk_right",
+      "action": "walk",
+      "dir": "right",
+      "frames": 6,
+      "fps": 10,
+      "loop": true
+    },
+    {
+      "id": "walk_left",
+      "action": "walk",
+      "dir": "left",
+      "frames": 6,
+      "fps": 10,
+      "loop": true
+    },
+    {
+      "id": "run_down",
+      "action": "run",
+      "dir": "down",
+      "frames": 6,
+      "fps": 14,
+      "loop": true
+    },
+    {
+      "id": "run_up",
+      "action": "run",
+      "dir": "up",
+      "frames": 6,
+      "fps": 14,
+      "loop": true
+    },
+    {
+      "id": "run_right",
+      "action": "run",
+      "dir": "right",
+      "frames": 6,
+      "fps": 14,
+      "loop": true
+    },
+    {
+      "id": "run_left",
+      "action": "run",
+      "dir": "left",
+      "frames": 6,
+      "fps": 14,
+      "loop": true
+    },
+    {
+      "id": "attack_down",
+      "action": "attack",
+      "dir": "down",
+      "frames": 5,
+      "fps": 12,
+      "loop": false
+    },
+    {
+      "id": "attack_up",
+      "action": "attack",
+      "dir": "up",
+      "frames": 5,
+      "fps": 12,
+      "loop": false
+    },
+    {
+      "id": "attack_right",
+      "action": "attack",
+      "dir": "right",
+      "frames": 5,
+      "fps": 12,
+      "loop": false
+    },
+    {
+      "id": "attack_left",
+      "action": "attack",
+      "dir": "left",
+      "frames": 5,
+      "fps": 12,
+      "loop": false
+    },
+    {
+      "id": "react_down",
+      "action": "react",
+      "dir": "down",
+      "frames": 6,
+      "fps": 8,
+      "loop": false
+    },
+    {
+      "id": "react_up",
+      "action": "react",
+      "dir": "up",
+      "frames": 6,
+      "fps": 8,
+      "loop": false
+    },
+    {
+      "id": "react_right",
+      "action": "react",
+      "dir": "right",
+      "frames": 6,
+      "fps": 8,
+      "loop": false
+    },
+    {
+      "id": "react_left",
+      "action": "react",
+      "dir": "left",
+      "frames": 6,
+      "fps": 8,
+      "loop": false
+    }
+  ]
+}
