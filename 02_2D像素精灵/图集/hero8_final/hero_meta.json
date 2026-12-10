@@ -1,0 +1,77 @@
+{
+  "cell": [
+    96,
+    128
+  ],
+  "feet_y": 126,
+  "pivot": [
+    48,
+    126
+  ],
+  "shifts": [
+    {
+      "dir": "down",
+      "shift": [
+        1,
+        0
+      ],
+      "feet_cx_before": 47.4
+    },
+    {
+      "dir": "down_right",
+      "shift": [
+        2,
+        0
+      ],
+      "feet_cx_before": 46.2
+    },
+    {
+      "dir": "right",
+      "shift": [
+        0,
+        0
+      ],
+      "feet_cx_before": 48.3
+    },
+    {
+      "dir": "up_right",
+      "shift": [
+        6,
+        0
+      ],
+      "feet_cx_before": 42.5
+    },
+    {
+      "dir": "up",
+      "shift": [
+        0,
+        0
+      ],
+      "feet_cx_before": 47.7
+    },
+    {
+      "dir": "up_left",
+      "shift": [
+        -5,
+        0
+      ],
+      "feet_cx_before": 52.5
+    },
+    {
+      "dir": "left",
+      "shift": [
+        -2,
+        0
+      ],
+      "feet_cx_before": 50.0
+    },
+    {
+      "dir": "down_left",
+      "shift": [
+        -1,
+        0
+      ],
+      "feet_cx_before": 48.8
+    }
+  ]
+}

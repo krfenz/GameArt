@@ -1,0 +1,20 @@
+[
+  {
+    "name": "h1",
+    "prompt": "pixel art game sprite of one single character, full body standing straight, chibi boy in modern city clothes, 3 heads tall, short dark blue hair, teal jacket, grey pants, brown shoes, big anime eyes, crisp pixel edges, flat white background, centered full figure",
+    "negative": "photo, 3d render, blurry, multiple characters, cropped, cut off, text, watermark, realistic, gradient, border, frame",
+    "w": 512, "h": 512, "steps": 30, "cfg": 7.0, "seed": 777, "px": 64, "colors": 24
+  },
+  {
+    "name": "h2",
+    "prompt": "pixel art game sprite of one single character, full body standing straight, chibi boy in modern city clothes, 3 heads tall, short dark blue hair, teal jacket, grey pants, brown shoes, big anime eyes, crisp pixel edges, flat white background, centered full figure",
+    "negative": "photo, 3d render, blurry, multiple characters, cropped, cut off, text, watermark, realistic, gradient, border, frame",
+    "w": 512, "h": 512, "steps": 30, "cfg": 7.0, "seed": 2024, "px": 64, "colors": 24
+  },
+  {
+    "name": "h3",
+    "prompt": "pixel art game sprite of one single character, full body standing straight, chibi boy in modern city clothes, 3 heads tall, short dark blue hair, teal jacket, grey pants, brown shoes, big anime eyes, crisp pixel edges, flat white background, centered full figure",
+    "negative": "photo, 3d render, blurry, multiple characters, cropped, cut off, text, watermark, realistic, gradient, border, frame",
+    "w": 512, "h": 512, "steps": 30, "cfg": 7.0, "seed": 5150, "px": 64, "colors": 24
+  }
+]

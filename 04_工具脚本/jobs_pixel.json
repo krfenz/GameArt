@@ -1,0 +1,26 @@
+[
+  {
+    "name": "p1_hero",
+    "prompt": "pixel art game sprite of one single character, full body standing straight facing the viewer, a chibi young man, 3 heads tall, short dark blue-violet hair, dark teal work jacket, off-white tee, dark grey pants, brown sneakers, calm neutral face, big readable anime eyes, crisp pixel edges, flat white background, no border, no text, full figure head to shoes, centered, 32-bit rpg sprite",
+    "negative": "photo, 3d render, blurry, multiple characters, cropped, cut off, text, watermark, realistic anatomy, gradient background, border, frame, armor, fantasy",
+    "w": 512, "h": 512, "steps": 30, "cfg": 7.0, "seed": 1101, "px": 64, "colors": 24
+  },
+  {
+    "name": "p2_traveler",
+    "prompt": "pixel art game sprite of one single character, full body standing straight facing the viewer, a chibi girl traveler in modern city clothes, 3 heads tall, chestnut long hair with red ribbon, cream hooded coat, blue skirt, brown boots, small satchel, calm face, big anime eyes, crisp pixel edges, flat white background, no border, centered full figure",
+    "negative": "photo, 3d render, blurry, multiple characters, cropped, cut off, text, watermark, realistic, gradient, border, frame, armor",
+    "w": 512, "h": 512, "steps": 30, "cfg": 7.0, "seed": 2202, "px": 64, "colors": 24
+  },
+  {
+    "name": "p3_commuter",
+    "prompt": "pixel art game sprite of one single character, full body standing facing viewer, a chibi adult office commuter, 3 heads tall, short black hair, navy suit jacket, white shirt, dark trousers, black leather shoes, carrying a briefcase, calm neutral face, crisp pixel edges, flat white background, no border, centered full figure",
+    "negative": "photo, 3d render, blurry, multiple characters, cropped, cut off, text, watermark, realistic, gradient, border, armor",
+    "w": 512, "h": 512, "steps": 30, "cfg": 7.0, "seed": 3303, "px": 64, "colors": 24
+  },
+  {
+    "name": "p4_umbrella",
+    "prompt": "pixel art game sprite of one single character, full body, a chibi pedestrian walking while holding a transparent umbrella overhead, 3 heads tall, raincoat beige, dark trousers, boots, calm face, seen from front slightly above, crisp pixel edges, flat pale grey background, no border, centered full figure including umbrella",
+    "negative": "photo, 3d render, blurry, multiple characters, cropped, cut off umbrella, text, watermark, realistic, rain streaks, gradient, border",
+    "w": 512, "h": 512, "steps": 30, "cfg": 7.0, "seed": 4404, "px": 64, "colors": 24
+  }
+]

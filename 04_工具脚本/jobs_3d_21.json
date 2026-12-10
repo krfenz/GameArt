@@ -1,0 +1,67 @@
+{
+  "_说明": "Hunyuan3D 2.1（3.3B）单图转3D，标准采样：30步 / cfg 5.0 / shift 1.0。不要加 FluxGuidance，那是 turbo 蒸馏版才需要的。",
+  "meta": {
+    "name": "hy3d21_售货机",
+    "ckpt": "hunyuan_3d_v2.1.safetensors",
+    "image": "hy3d_售货机.png",
+    "steps": 30,
+    "cfg": 5.0,
+    "shift": 1.0,
+    "seed": 42,
+    "octree": 256,
+    "prefix": "3d/hy3d21_售货机"
+  },
+  "prompt": {
+    "1": {
+      "class_type": "ImageOnlyCheckpointLoader",
+      "inputs": { "ckpt_name": "hunyuan_3d_v2.1.safetensors" }
+    },
+    "2": {
+      "class_type": "ModelSamplingAuraFlow",
+      "inputs": { "model": ["1", 0], "shift": 1.0 }
+    },
+    "3": {
+      "class_type": "LoadImage",
+      "inputs": { "image": "hy3d_售货机.png" }
+    },
+    "4": {
+      "class_type": "CLIPVisionEncode",
+      "inputs": { "clip_vision": ["1", 1], "image": ["3", 0], "crop": "center" }
+    },
+    "5": {
+      "class_type": "Hunyuan3Dv2Conditioning",
+      "inputs": { "clip_vision_output": ["4", 0] }
+    },
+    "7": {
+      "class_type": "EmptyLatentHunyuan3Dv2",
+      "inputs": { "resolution": 4096, "batch_size": 1 }
+    },
+    "8": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": ["2", 0],
+        "seed": 42,
+        "steps": 30,
+        "cfg": 5.0,
+        "sampler_name": "euler",
+        "scheduler": "normal",
+        "positive": ["5", 0],
+        "negative": ["5", 1],
+        "latent_image": ["7", 0],
+        "denoise": 1.0
+      }
+    },
+    "9": {
+      "class_type": "VAEDecodeHunyuan3D",
+      "inputs": { "samples": ["8", 0], "vae": ["1", 2], "num_chunks": 8000, "octree_resolution": 256 }
+    },
+    "10": {
+      "class_type": "VoxelToMesh",
+      "inputs": { "voxel": ["9", 0], "algorithm": "surface net", "threshold": 0.55 }
+    },
+    "11": {
+      "class_type": "SaveGLB",
+      "inputs": { "mesh": ["10", 0], "filename_prefix": "3d/hy3d21_售货机" }
+    }
+  }
+}

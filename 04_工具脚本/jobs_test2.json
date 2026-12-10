@@ -1,0 +1,26 @@
+[
+  {
+    "name": "q1_boy_front",
+    "prompt": "chibi pixel art game sprite, full body standing, front view, a young man in modern urban clothing, 3 heads tall proportion, big anime eyes, calm neutral expression, short dark blue-violet messy hair with clear strands, dark teal work jacket with pockets, off-white tee, dark grey pants, brown retro sneakers, octopath traveler hd-2d style, crisp pixel edges, no anti-aliasing, soft gradient shading, 32-bit rpg sprite, plain white background, centered, full figure visible from head to shoes",
+    "negative": "photo, photorealistic, 3d render, blurry, soft focus, anti-aliasing, smooth gradient, multiple characters, cropped, cut off feet, text, watermark, realistic anatomy, tall proportions, dark background",
+    "w": 512, "h": 512, "steps": 28, "cfg": 7.0, "seed": 1001
+  },
+  {
+    "name": "q2_traveler_girl",
+    "prompt": "chibi pixel art game character, full body, three quarter view, japanese anime traveler girl in modern city clothes, 3 heads tall, chestnut brown long hair with red hair ribbon, cream colored hooded coat, denim shorts, brown boots, small satchel bag, octopath traveler style hd-2d pixel sprite, crisp pixel edges, limited palette, soft shading, white background, centered full figure",
+    "negative": "photo, real, 3d render, blurry, anti-aliasing, gradient, armor, fantasy knight, multiple people, text, watermark, cropped, cut off",
+    "w": 512, "h": 512, "steps": 28, "cfg": 7.0, "seed": 2002
+  },
+  {
+    "name": "q3_turnaround",
+    "prompt": "pixel art character turnaround sheet, same chibi character in three views side by side, front view, side view, back view, 3 heads tall, modern urban boy with dark blue hair and teal jacket, exactly same height and same foot baseline in all views, octopath traveler hd-2d sprite style, crisp pixel edges, flat white background, evenly spaced",
+    "negative": "photo, 3d render, blurry, different heights, inconsistent design, anti-aliasing, text, watermark, realistic, cluttered background",
+    "w": 768, "h": 512, "steps": 28, "cfg": 7.0, "seed": 3003
+  },
+  {
+    "name": "q4_walk_pose",
+    "prompt": "pixel art sprite sheet, four frames of the same chibi character walking, arranged in a row, 3 heads tall boy with dark purple hair and dark teal jacket, walk cycle from left to right, legs alternating stride, side view facing left, same character same colors same scale in every frame, crisp pixel edges, flat magenta background for keying",
+    "negative": "photo, 3d render, blurry, different characters, inconsistent, anti-aliasing, text, watermark, realistic proportions",
+    "w": 768, "h": 384, "steps": 28, "cfg": 7.0, "seed": 4004
+  }
+]

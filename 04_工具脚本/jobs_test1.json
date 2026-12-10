@@ -1,0 +1,26 @@
+[
+  {
+    "name": "t1_ac_unit",
+    "prompt": "pixel art game asset, a single outdoor air conditioner unit mounted on a concrete bracket, weathered white plastic casing with rust stains on the grille, front three-quarter view, clean sharp pixel edges, limited palette of concrete grey and warm beige, 2019 east asian apartment building exterior, flat plain background, centered, high detail sprite, 32 pixel per meter scale",
+    "negative": "photo, photorealistic, blurry, text, watermark, people, multiple objects, cluttered background, smooth gradient, 3d render, depth of field",
+    "w": 512, "h": 512, "steps": 26, "cfg": 7.5, "seed": 1211
+  },
+  {
+    "name": "t2_sign",
+    "prompt": "pixel art signboard, vertical japanese convenience store sign hanging on a building wall, red and white color scheme with warm yellow light box, weathered metal frame, kanji-like lettering, front view, clean pixel edges, urban street at night, dark blue grey background, game asset sprite",
+    "negative": "photo, photorealistic, blurry, real readable english text, watermark, people, perspective distortion, glossy 3d render",
+    "w": 512, "h": 768, "steps": 26, "cfg": 7.5, "seed": 2211
+  },
+  {
+    "name": "t3_wall_tex",
+    "prompt": "seamless pixel art texture tile, worn concrete wall panel, blue grey cement with subtle stains, hairline cracks, faded paint patches, flat even lighting, no baked shadow, crisp 32 pixel per meter pixel density, tileable pattern, game environment texture",
+    "negative": "photo, photorealistic, strong shadow, vignette, gradient lighting, text, object, furniture, blurry",
+    "w": 512, "h": 512, "steps": 26, "cfg": 6.5, "seed": 3311
+  },
+  {
+    "name": "t4_skyline",
+    "prompt": "pixel art background layer, distant city skyline of a dense asian metropolis at dusk, layered apartment towers and office blocks, small warm window lights, blue grey haze, thin magenta and cyan neon accents, no foreground objects, wide horizontal composition, crisp pixel edges, visual novel background, flat silhouette depth",
+    "negative": "photo, photorealistic, blurry, people, cars in foreground, text, watermark, 3d render, bokeh",
+    "w": 768, "h": 384, "steps": 28, "cfg": 7.5, "seed": 4411
+  }
+]

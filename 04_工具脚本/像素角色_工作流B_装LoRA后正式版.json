@@ -1,0 +1,675 @@
+{
+ "last_node_id": 13,
+ "last_link_id": 16,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "CheckpointLoaderSimple",
+   "pos": [
+    80,
+    160
+   ],
+   "size": {
+    "0": 315,
+    "1": 100
+   },
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      1
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      2
+     ],
+     "slot_index": 1
+    },
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      10
+     ],
+     "slot_index": 2
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CheckpointLoaderSimple"
+   },
+   "widgets_values": [
+    "v1-5-pruned-emaonly.safetensors"
+   ],
+   "title": "① 加载底模（先换 AnythingV5/MeinaMix）"
+  },
+  {
+   "id": 2,
+   "type": "LoraLoader",
+   "pos": [
+    440,
+    140
+   ],
+   "size": {
+    "0": 315,
+    "1": 130
+   },
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 1
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      5
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      3,
+      4
+     ],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoader"
+   },
+   "widgets_values": [
+    "pixel_art_64x.safetensors",
+    0.85,
+    0.85
+   ],
+   "title": "② 像素 LoRA（0.7~1.0 之间调）"
+  },
+  {
+   "id": 3,
+   "type": "CLIPTextEncode",
+   "pos": [
+    80,
+    400
+   ],
+   "size": {
+    "0": 420,
+    "1": 180
+   },
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      6
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "pixel art game sprite of one single character, full body standing straight facing the viewer, chibi young man, 3 heads tall, short dark blue-violet hair, dark teal work jacket, off-white tee, dark grey pants, brown sneakers, calm neutral face, big readable anime eyes, crisp pixel edges, flat white background, no border, no text, full figure head to shoes, centered, 32-bit rpg sprite, pixel_art"
+   ],
+   "title": "③ 正向提示词"
+  },
+  {
+   "id": 4,
+   "type": "CLIPTextEncode",
+   "pos": [
+    80,
+    640
+   ],
+   "size": {
+    "0": 420,
+    "1": 160
+   },
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      7
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "photo, 3d render, blurry, multiple characters, cropped, cut off, text, watermark, realistic anatomy, gradient background, border, frame, armor, fantasy"
+   ],
+   "title": "④ 负向提示词"
+  },
+  {
+   "id": 5,
+   "type": "EmptyLatentImage",
+   "pos": [
+    80,
+    850
+   ],
+   "size": {
+    "0": 315,
+    "1": 110
+   },
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      8
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "EmptyLatentImage"
+   },
+   "widgets_values": [
+    512,
+    512,
+    1
+   ],
+   "title": "⑤ 画布 512（SD1.5 甜点）"
+  },
+  {
+   "id": 6,
+   "type": "KSampler",
+   "pos": [
+    600,
+    400
+   ],
+   "size": {
+    "0": 315,
+    "1": 260
+   },
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 5
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 6
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 7
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 8
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      9
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    12345,
+    "randomize",
+    30,
+    7.0,
+    "euler_ancestral",
+    "normal",
+    1.0
+   ],
+   "title": "⑥ 采样（steps 30 / cfg 7）"
+  },
+  {
+   "id": 7,
+   "type": "VAEDecode",
+   "pos": [
+    960,
+    400
+   ],
+   "size": {
+    "0": 210,
+    "1": 50
+   },
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 9
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 10
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      11,
+      12
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": [],
+   "title": "⑦ 解码"
+  },
+  {
+   "id": 8,
+   "type": "SaveImage",
+   "pos": [
+    1240,
+    200
+   ],
+   "size": {
+    "0": 380,
+    "1": 420
+   },
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 11
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "pixel_raw"
+   ],
+   "title": "⑧ 原图存档（512）"
+  },
+  {
+   "id": 9,
+   "type": "ImageScale",
+   "pos": [
+    1240,
+    660
+   ],
+   "size": {
+    "0": 315,
+    "1": 130
+   },
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 12
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      13
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageScale"
+   },
+   "widgets_values": [
+    "nearest-exact",
+    64,
+    64,
+    "disabled"
+   ],
+   "title": "⑨ 降到 64px（必须是 nearest-exact）"
+  },
+  {
+   "id": 10,
+   "type": "ImageQuantize",
+   "pos": [
+    1620,
+    660
+   ],
+   "size": {
+    "0": 315,
+    "1": 110
+   },
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 13
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      14,
+      15
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageQuantize"
+   },
+   "widgets_values": [
+    24,
+    "none"
+   ],
+   "title": "⑩ 量化到 24 色（项目色板）"
+  },
+  {
+   "id": 11,
+   "type": "SaveImage",
+   "pos": [
+    2000,
+    560
+   ],
+   "size": {
+    "0": 360,
+    "1": 260
+   },
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 14
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "pixel_64"
+   ],
+   "title": "⑪ 成品 64px（交付这版）"
+  },
+  {
+   "id": 12,
+   "type": "ImageScale",
+   "pos": [
+    1620,
+    860
+   ],
+   "size": {
+    "0": 315,
+    "1": 130
+   },
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 15
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      16
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageScale"
+   },
+   "widgets_values": [
+    "nearest-exact",
+    384,
+    384,
+    "disabled"
+   ],
+   "title": "⑫ 放大 6 倍做预览（不交付）"
+  },
+  {
+   "id": 13,
+   "type": "SaveImage",
+   "pos": [
+    2000,
+    880
+   ],
+   "size": {
+    "0": 360,
+    "1": 300
+   },
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 16
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "pixel_preview6x"
+   ],
+   "title": "⑬ 预览图"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   2,
+   0,
+   "MODEL"
+  ],
+  [
+   2,
+   1,
+   1,
+   2,
+   1,
+   "CLIP"
+  ],
+  [
+   3,
+   2,
+   1,
+   3,
+   0,
+   "CLIP"
+  ],
+  [
+   4,
+   2,
+   1,
+   4,
+   0,
+   "CLIP"
+  ],
+  [
+   5,
+   2,
+   0,
+   6,
+   0,
+   "MODEL"
+  ],
+  [
+   6,
+   3,
+   0,
+   6,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   7,
+   4,
+   0,
+   6,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   8,
+   5,
+   0,
+   6,
+   3,
+   "LATENT"
+  ],
+  [
+   9,
+   6,
+   0,
+   7,
+   0,
+   "LATENT"
+  ],
+  [
+   10,
+   1,
+   2,
+   7,
+   1,
+   "VAE"
+  ],
+  [
+   11,
+   7,
+   0,
+   8,
+   0,
+   "IMAGE"
+  ],
+  [
+   12,
+   7,
+   0,
+   9,
+   0,
+   "IMAGE"
+  ],
+  [
+   13,
+   9,
+   0,
+   10,
+   0,
+   "IMAGE"
+  ],
+  [
+   14,
+   10,
+   0,
+   11,
+   0,
+   "IMAGE"
+  ],
+  [
+   15,
+   10,
+   0,
+   12,
+   0,
+   "IMAGE"
+  ],
+  [
+   16,
+   12,
+   0,
+   13,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}

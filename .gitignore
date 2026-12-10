@@ -1,0 +1,13 @@
+# 中间产物，可复现，不入库
+02_2D像素精灵/输出/
+03_3D人物/旧版对比/
+03_3D人物/输入图/
+
+# Python
+__pycache__/
+*.pyc
+
+# Godot / 系统
+*.import
+Thumbs.db
+.DS_Store

@@ -1,0 +1,59 @@
+{
+  "idle": {
+    "frames": 4,
+    "fps": 6,
+    "cell": [
+      96,
+      128
+    ],
+    "loop": true,
+    "order": [
+      "down",
+      "down_right",
+      "right",
+      "up_right",
+      "up",
+      "up_left",
+      "left",
+      "down_left"
+    ]
+  },
+  "walk": {
+    "frames": 6,
+    "fps": 10,
+    "cell": [
+      96,
+      128
+    ],
+    "loop": true,
+    "order": [
+      "down",
+      "down_right",
+      "right",
+      "up_right",
+      "up",
+      "up_left",
+      "left",
+      "down_left"
+    ]
+  },
+  "run": {
+    "frames": 6,
+    "fps": 14,
+    "cell": [
+      96,
+      128
+    ],
+    "loop": true,
+    "order": [
+      "down",
+      "down_right",
+      "right",
+      "up_right",
+      "up",
+      "up_left",
+      "left",
+      "down_left"
+    ]
+  }
+}

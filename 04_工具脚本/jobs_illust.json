@@ -1,0 +1,23 @@
+[
+  {
+    "name": "cf_girl",
+    "ckpt": "Counterfeit-V3.0_fix_fp16.safetensors",
+    "prompt": "masterpiece, best quality, highly detailed, 1girl, solo, full body standing, looking at viewer, calm expression, japanese anime game character, chestnut long hair, red hair ribbon, cream hooded long coat with red trim, dark grey high neck sweater, dark grey shorts, brown leather boots, leather waist bag, soft gradient shading, rich fabric folds, detailed hair strands, clean lineart, plain light beige background, warm and cool color contrast",
+    "negative": "embedding:EasyNegativeV2, lowres, bad anatomy, bad hands, extra fingers, fewer fingers, missing limbs, extra limbs, mutated hands, poorly drawn face, deformed, blurry, pixel art, 3d render, photorealistic, multiple girls, cropped, out of frame, text, watermark, signature, worst quality, low quality",
+    "w": 512, "h": 768, "steps": 28, "cfg": 7.0, "sampler": "dpmpp_2m", "seed": 20261210
+  },
+  {
+    "name": "cf_boy",
+    "ckpt": "Counterfeit-V3.0_fix_fp16.safetensors",
+    "prompt": "masterpiece, best quality, highly detailed, 1boy, solo, full body standing, calm serious expression, japanese anime game character, short dark blue purple messy hair, dark teal work jacket with brass buttons and pockets, off white tshirt, dark grey cargo pants, brown leather boots, leather wristband, soft gradient shading, rich fabric folds, clean lineart, plain light beige background",
+    "negative": "embedding:EasyNegativeV2, lowres, bad anatomy, bad hands, extra fingers, missing limbs, poorly drawn face, deformed, blurry, pixel art, 3d render, photorealistic, multiple boys, cropped, text, watermark, worst quality",
+    "w": 512, "h": 768, "steps": 28, "cfg": 7.0, "sampler": "dpmpp_2m", "seed": 771122
+  },
+  {
+    "name": "cf_street",
+    "ckpt": "Counterfeit-V3.0_fix_fp16.safetensors",
+    "prompt": "masterpiece, best quality, highly detailed, no humans, scenery, japanese anime background art, 2019 east asian modern city back street at dusk, dense low rise buildings, shop signboards and light boxes, outdoor air conditioner units, tangled cables and pipes, rolling shutter doors, vending machine, outdoor cafe seats, potted plants, laundry hanging on balconies, wet stone pavement with reflections, elevated walkway and river in the distance, warm yellow shop lights, blue grey concrete, soft evening glow, rich urban details",
+    "negative": "embedding:EasyNegativeV2, lowres, blurry, pixel art, photorealistic, people, crowd, cyberpunk neon overload, text, watermark, deformed buildings, worst quality",
+    "w": 768, "h": 512, "steps": 28, "cfg": 7.0, "sampler": "dpmpp_2m", "seed": 55120
+  }
+]

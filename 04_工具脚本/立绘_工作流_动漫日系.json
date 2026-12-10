@@ -1,0 +1,524 @@
+{
+ "last_node_id": 9,
+ "last_link_id": 14,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "CheckpointLoaderSimple",
+   "pos": [
+    60,
+    200
+   ],
+   "size": {
+    "0": 320,
+    "1": 100
+   },
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      3,
+      8
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      1,
+      2
+     ],
+     "slot_index": 1
+    },
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      13
+     ],
+     "slot_index": 2
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CheckpointLoaderSimple"
+   },
+   "widgets_values": [
+    "Counterfeit-V3.0_fix_fp16.safetensors"
+   ],
+   "title": "① 底模 Counterfeit V3（动漫立绘）"
+  },
+  {
+   "id": 2,
+   "type": "CLIPTextEncode",
+   "pos": [
+    60,
+    380
+   ],
+   "size": {
+    "0": 460,
+    "1": 260
+   },
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      4,
+      9
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "masterpiece, best quality, highly detailed, 1girl, solo, full body standing, looking at viewer, calm expression, japanese anime game character, chestnut long hair, red hair ribbon, cream hooded long coat with red trim, dark grey high neck sweater, dark grey shorts, brown leather boots, leather waist bag, soft gradient shading, rich fabric folds, detailed hair strands, clean lineart, plain light beige background, warm and cool color contrast"
+   ],
+   "title": "② 正向词（改这里）"
+  },
+  {
+   "id": 3,
+   "type": "CLIPTextEncode",
+   "pos": [
+    60,
+    690
+   ],
+   "size": {
+    "0": 460,
+    "1": 240
+   },
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      5,
+      10
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "embedding:EasyNegativeV2, lowres, bad anatomy, bad hands, extra fingers, fewer fingers, missing limbs, extra limbs, mutated hands, poorly drawn face, deformed, blurry, pixel art, 3d render, photorealistic, multiple girls, cropped, out of frame, text, watermark, signature, worst quality, low quality"
+   ],
+   "title": "③ 负向词（含 EasyNegative）"
+  },
+  {
+   "id": 4,
+   "type": "EmptyLatentImage",
+   "pos": [
+    60,
+    970
+   ],
+   "size": {
+    "0": 320,
+    "1": 110
+   },
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      6
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "EmptyLatentImage"
+   },
+   "widgets_values": [
+    512,
+    768,
+    1
+   ],
+   "title": "④ 初采画布 512×768（SD1.5 安全区）"
+  },
+  {
+   "id": 5,
+   "type": "KSampler",
+   "pos": [
+    620,
+    380
+   ],
+   "size": {
+    "0": 320,
+    "1": 270
+   },
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 3
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 4
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 5
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 6
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      7
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    20241210,
+    "randomize",
+    28,
+    7.0,
+    "dpmpp_2m",
+    "karras",
+    1.0
+   ],
+   "title": "⑤ 初采（28步 / cfg7 / dpmpp_2m）"
+  },
+  {
+   "id": 6,
+   "type": "LatentUpscale",
+   "pos": [
+    620,
+    700
+   ],
+   "size": {
+    "0": 320,
+    "1": 130
+   },
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      11
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LatentUpscale"
+   },
+   "widgets_values": [
+    "nearest-exact",
+    768,
+    1152,
+    "disabled"
+   ],
+   "title": "⑥ Latent 放大到 768×1152"
+  },
+  {
+   "id": 7,
+   "type": "KSampler",
+   "pos": [
+    1020,
+    380
+   ],
+   "size": {
+    "0": 320,
+    "1": 270
+   },
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 8
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 9
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 10
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      12
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    20241210,
+    "fixed",
+    20,
+    7.0,
+    "dpmpp_2m",
+    "karras",
+    0.5
+   ],
+   "title": "⑦ 二次采样（denoise 0.5 补细节）"
+  },
+  {
+   "id": 8,
+   "type": "VAEDecode",
+   "pos": [
+    1400,
+    380
+   ],
+   "size": {
+    "0": 220,
+    "1": 50
+   },
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 12
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 13
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      14
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": [],
+   "title": "⑧ 解码"
+  },
+  {
+   "id": 9,
+   "type": "SaveImage",
+   "pos": [
+    1400,
+    500
+   ],
+   "size": {
+    "0": 420,
+    "1": 500
+   },
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 14
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "illust"
+   ],
+   "title": "⑨ 保存立绘"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   1,
+   2,
+   0,
+   "CLIP"
+  ],
+  [
+   2,
+   1,
+   1,
+   3,
+   0,
+   "CLIP"
+  ],
+  [
+   3,
+   1,
+   0,
+   5,
+   0,
+   "MODEL"
+  ],
+  [
+   4,
+   2,
+   0,
+   5,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   5,
+   3,
+   0,
+   5,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   6,
+   4,
+   0,
+   5,
+   3,
+   "LATENT"
+  ],
+  [
+   7,
+   5,
+   0,
+   6,
+   0,
+   "LATENT"
+  ],
+  [
+   8,
+   1,
+   0,
+   7,
+   0,
+   "MODEL"
+  ],
+  [
+   9,
+   2,
+   0,
+   7,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   10,
+   3,
+   0,
+   7,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   11,
+   6,
+   0,
+   7,
+   3,
+   "LATENT"
+  ],
+  [
+   12,
+   7,
+   0,
+   8,
+   0,
+   "LATENT"
+  ],
+  [
+   13,
+   1,
+   2,
+   8,
+   1,
+   "VAE"
+  ],
+  [
+   14,
+   8,
+   0,
+   9,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}
