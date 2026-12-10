@@ -96,6 +96,58 @@ def clean_px(img):
     return Image.fromarray(a, 'RGBA')
 
 
+def kill_white(img, thr=246):
+    """
+    把接近纯白的像素直接透明化。
+    生成图脚底常带一块纯白地面残余，remove_bg_flood 从四边扩散进不去
+    （被角色挡住），最后就留在脚边成一个白方块。角色本身最亮的米白
+    也在 240 左右，所以阈值卡到 246 只吃背景。
+    """
+    a = np.array(img)
+    rgb = a[:, :, :3].astype(np.int16)
+    white = (rgb[:, :, 0] >= thr) & (rgb[:, :, 1] >= thr) & (rgb[:, :, 2] >= thr)
+    a[:, :, 3] = np.where(white, 0, a[:, :, 3]).astype(np.uint8)
+    return Image.fromarray(a, 'RGBA')
+
+
+def largest_component(img, min_ratio=0.02):
+    """
+    只保留最大的连通块。
+    跑动/倒地类生成图脚下会画一条地面投影横线，它和角色不相连，
+    flood 删背景删不掉，缩放后会变成脚下一条灰杠——放大看极脏。
+    """
+    from collections import deque
+    a = np.array(img)
+    al = a[:, :, 3]
+    solid = al > 32
+    if solid.sum() == 0:
+        return img
+    h, w = solid.shape
+    seen = np.zeros((h, w), bool)
+    best, best_n = None, 0
+    ys0, xs0 = np.where(solid)
+    for sy, sx in zip(ys0, xs0):
+        if seen[sy, sx]:
+            continue
+        q = deque([(sy, sx)]); seen[sy, sx] = True
+        comp = []
+        while q:
+            y, x = q.popleft(); comp.append((y, x))
+            for dy, dx in ((1,0), (-1,0), (0,1), (0,-1)):
+                ny, nx = y+dy, x+dx
+                if 0 <= ny < h and 0 <= nx < w and solid[ny, nx] and not seen[ny, nx]:
+                    seen[ny, nx] = True; q.append((ny, nx))
+        if len(comp) > best_n:
+            best_n, best = len(comp), comp
+    if best is None:
+        return img
+    keep = np.zeros((h, w), bool)
+    for y, x in best:
+        keep[y, x] = True
+    a[:, :, 3] = np.where(keep, al, 0).astype(np.uint8)
+    return Image.fromarray(a, 'RGBA')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--src', required=True)
@@ -118,7 +170,7 @@ def main():
                          '第4输出行取源图第2行。生成模型经常把 RIGHT/LEFT 两行顺序搞反')
     args = ap.parse_args()
 
-    img = remove_bg_flood(Image.open(args.src).convert('RGBA'))
+    img = kill_white(remove_bg_flood(Image.open(args.src).convert('RGBA')))
     W, H = img.size
     cw, ch = W / args.cols, H / args.rows
     print('画布 %dx%d -> 伪 cell %.1fx%.1f （%d列 x %d行）' % (W, H, cw, ch, args.cols, args.rows))
@@ -129,7 +181,7 @@ def main():
         for c in range(args.cols):
             x0, y0 = int(round(c*cw)), int(round(r*ch))
             x1, y1 = int(round((c+1)*cw)), int(round((r+1)*ch))
-            sub = img.crop((x0, y0, x1, y1))
+            sub = largest_component(img.crop((x0, y0, x1, y1)))
             al = np.array(sub)[:, :, 3]
             ys, xs = np.where(al > 24)
             if len(ys) == 0:
@@ -142,8 +194,11 @@ def main():
     if not heights:
         raise SystemExit('全是空格子')
     max_h = max(heights)
-    scale = args.body_h / max_h
-    print('最高帧 %d px -> 共用缩放 %.4f（目标身高 %d）' % (max_h, scale, args.body_h))
+    widest = max(c.width for row in cells for c in row if c)
+    # 宽度也要卡：倒地/横躺那帧比站立宽得多，只按身高缩放会被 48 宽的格子裁掉头
+    scale = min(args.body_h / max_h, (args.w - 2) / widest)
+    print('最高帧 %d px -> 共用缩放 %.4f（目标身高 %d，最宽帧 %d px）'
+          % (max_h, scale, args.body_h, widest))
     if args.per_frame:
         print('per-frame 模式：每帧独立缩放到 %d px' % args.body_h)
 

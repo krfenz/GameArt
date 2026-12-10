@@ -1,0 +1,45 @@
+{
+  "cols": 3,
+  "rows": 1,
+  "cell": [
+    48,
+    64
+  ],
+  "body_h": 56,
+  "colors": 23,
+  "dirs": [
+    "down",
+    "up",
+    "right"
+  ],
+  "pivot": [
+    24,
+    63
+  ],
+  "frames": [
+    {
+      "dir": "down",
+      "frame": 0,
+      "bbox_src": [
+        313,
+        754
+      ]
+    },
+    {
+      "dir": "down",
+      "frame": 1,
+      "bbox_src": [
+        309,
+        756
+      ]
+    },
+    {
+      "dir": "down",
+      "frame": 2,
+      "bbox_src": [
+        307,
+        758
+      ]
+    }
+  ]
+}

@@ -110,6 +110,31 @@ def kmeans_quant(img, ncolors, iters=18, seed=7):
     return Image.fromarray(a, 'RGBA')
 
 
+def clean_px(img):
+    """
+    像素清理：去孤立像素 + 填单像素洞。
+    不做这一步，48x64 这种小尺寸下会留下大量半透明杂点，
+    放大看就是"糊"。工程的成体素材都是干净的大色块。
+    """
+    a = np.array(img)
+    al = a[:, :, 3]
+    solid = al > 96          # 阈值提高：压低半透明羽化边
+    h, w = solid.shape
+    nb = np.zeros((h, w), dtype=np.int8)
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            if dy == 0 and dx == 0:
+                continue
+            sh = np.zeros((h, w), bool)
+            ys, xs = slice(max(0, dy), h + min(0, dy)), slice(max(0, dx), w + min(0, dx))
+            ys2, xs2 = slice(max(0, -dy), h + min(0, -dy)), slice(max(0, -dx), w + min(0, -dx))
+            sh[ys, xs] = solid[ys2, xs2]
+            nb += sh
+    solid2 = solid & ~(solid & (nb <= 1))
+    a[:, :, 3] = np.where(solid2, 255, 0).astype(np.uint8)
+    return Image.fromarray(a, 'RGBA')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--src', required=True)
@@ -123,6 +148,11 @@ def main():
     ap.add_argument('--dirs', default='down,up,right,left')
     ap.add_argument('--min-area', type=int, default=60, help='1/4尺度下的最小连通域面积')
     ap.add_argument('--flip-rows', default='', help='要水平镜像的输出行号(0起)，逗号分隔')
+    ap.add_argument('--limit-rows', type=int, default=0,
+                    help='只输出前 N 行。工程惯例是 3 向(down/up/right)，left 由引擎镜像，'
+                         '所以这里填 3 就能得到和 walk_3dir.png 一样的布局')
+    ap.add_argument('--clean', action='store_true',
+                    help='去孤立像素/压低羽化边。小尺寸下不清理会发糊')
     args = ap.parse_args()
 
     img = remove_bg_flood(Image.open(args.src).convert('RGBA'))
@@ -169,9 +199,11 @@ def main():
     flipset = set(int(x) for x in args.flip_rows.split(',') if x.strip() != '')
     if flipset:
         print('  镜像行: %s' % sorted(flipset))
-    sheet = Image.new('RGBA', (args.w*n_frames, args.h*args.rows), (0, 0, 0, 0))
+    n_out = args.limit_rows if args.limit_rows else args.rows
+    n_out = min(n_out, args.rows)
+    sheet = Image.new('RGBA', (args.w*n_frames, args.h*n_out), (0, 0, 0, 0))
 
-    for r in range(args.rows):
+    for r in range(n_out):
         dname = dirs[r] if r < len(dirs) else 'row%d' % r
         for c in range(n_frames):
             x0, y0, x1, y1, _ = rows[r][c]
@@ -185,6 +217,8 @@ def main():
             mid = cell.resize((nw, nh), Image.BOX)
             out = Image.new('RGBA', (args.w, args.h), (0, 0, 0, 0))
             out.paste(mid, ((args.w-nw)//2, args.h-1-nh), mid)
+            if args.clean:
+                out = clean_px(out)
             out = kmeans_quant(out, args.colors)
             sheet.paste(out, (c*args.w, r*args.h))
             out.save('%s_%s_%02d.png' % (args.out, dname, c))

@@ -20,7 +20,7 @@ ACTIONS = [
     ('idle',   'idle',   1, 2,  True),
     ('walk',   'walk',   6, 10, True),
     ('run',    'run',    6, 14, True),
-    ('attack', 'attack', 8, 12, False),
+    ('attack', 'attack', 5, 12, False),
     ('react',  'react',  6, 8,  False),
 ]
 DIRS = ['down', 'up', 'right', 'left']
@@ -36,7 +36,7 @@ def main():
 
     os.makedirs(args.out, exist_ok=True)
     W, H = 48, 64
-    manifest = {'frame_size': [W, H], 'pivot': [W // 2, H - 2],
+    manifest = {'frame_size': [W, H], 'pivot': [W // 2, 60],
                 'directions': DIRS, 'animations': []}
 
     res_lines = []
@@ -45,7 +45,7 @@ def main():
     anim_blocks = []
 
     for act, suffix, nframes, fps, loop in ACTIONS:
-        sheet_path = os.path.join(args.dir, '%s_%s_sheet.png' % (args.base_name, suffix))
+        sheet_path = os.path.join(args.dir, '%s_4dir.png' % suffix)
         if not os.path.exists(sheet_path):
             print('跳过缺失: %s' % sheet_path)
             continue

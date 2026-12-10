@@ -1,0 +1,92 @@
+{
+  "cell": [
+    48,
+    64
+  ],
+  "pivot": [
+    24,
+    63
+  ],
+  "body_h": 56,
+  "colors": 23,
+  "dirs": [
+    "down",
+    "up",
+    "right",
+    "left"
+  ],
+  "fps": 8,
+  "layout_note": "idle 为 1 行横排(帧=方向)写 4 帧；walk/run/attack/react 为 4 行(方向=行) x N 帧(列)",
+  "items": [
+    {
+      "name": "idle",
+      "file": "idle_4dir.png",
+      "size": [
+        192,
+        64
+      ],
+      "cols": 4,
+      "rows": 1,
+      "cell": [
+        48,
+        64
+      ]
+    },
+    {
+      "name": "walk",
+      "file": "walk_4dir.png",
+      "size": [
+        288,
+        256
+      ],
+      "cols": 6,
+      "rows": 4,
+      "cell": [
+        48,
+        64
+      ]
+    },
+    {
+      "name": "run",
+      "file": "run_4dir.png",
+      "size": [
+        288,
+        256
+      ],
+      "cols": 6,
+      "rows": 4,
+      "cell": [
+        48,
+        64
+      ]
+    },
+    {
+      "name": "attack",
+      "file": "attack_4dir.png",
+      "size": [
+        240,
+        256
+      ],
+      "cols": 5,
+      "rows": 4,
+      "cell": [
+        48,
+        64
+      ]
+    },
+    {
+      "name": "react",
+      "file": "react_4dir.png",
+      "size": [
+        288,
+        256
+      ],
+      "cols": 6,
+      "rows": 4,
+      "cell": [
+        48,
+        64
+      ]
+    }
+  ]
+}

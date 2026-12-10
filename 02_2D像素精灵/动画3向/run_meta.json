@@ -1,0 +1,165 @@
+{
+  "cols": 6,
+  "rows": 3,
+  "cell": [
+    48,
+    64
+  ],
+  "body_h": 56,
+  "colors": 23,
+  "dirs": [
+    "down",
+    "up",
+    "right"
+  ],
+  "pivot": [
+    24,
+    63
+  ],
+  "frames": [
+    {
+      "dir": "down",
+      "frame": 0,
+      "bbox_src": [
+        181,
+        316
+      ]
+    },
+    {
+      "dir": "down",
+      "frame": 1,
+      "bbox_src": [
+        184,
+        320
+      ]
+    },
+    {
+      "dir": "down",
+      "frame": 2,
+      "bbox_src": [
+        154,
+        297
+      ]
+    },
+    {
+      "dir": "down",
+      "frame": 3,
+      "bbox_src": [
+        184,
+        299
+      ]
+    },
+    {
+      "dir": "down",
+      "frame": 4,
+      "bbox_src": [
+        182,
+        309
+      ]
+    },
+    {
+      "dir": "down",
+      "frame": 5,
+      "bbox_src": [
+        182,
+        295
+      ]
+    },
+    {
+      "dir": "up",
+      "frame": 0,
+      "bbox_src": [
+        159,
+        318
+      ]
+    },
+    {
+      "dir": "up",
+      "frame": 1,
+      "bbox_src": [
+        161,
+        319
+      ]
+    },
+    {
+      "dir": "up",
+      "frame": 2,
+      "bbox_src": [
+        154,
+        294
+      ]
+    },
+    {
+      "dir": "up",
+      "frame": 3,
+      "bbox_src": [
+        172,
+        303
+      ]
+    },
+    {
+      "dir": "up",
+      "frame": 4,
+      "bbox_src": [
+        163,
+        316
+      ]
+    },
+    {
+      "dir": "up",
+      "frame": 5,
+      "bbox_src": [
+        160,
+        317
+      ]
+    },
+    {
+      "dir": "right",
+      "frame": 0,
+      "bbox_src": [
+        188,
+        291
+      ]
+    },
+    {
+      "dir": "right",
+      "frame": 1,
+      "bbox_src": [
+        152,
+        310
+      ]
+    },
+    {
+      "dir": "right",
+      "frame": 2,
+      "bbox_src": [
+        182,
+        296
+      ]
+    },
+    {
+      "dir": "right",
+      "frame": 3,
+      "bbox_src": [
+        187,
+        277
+      ]
+    },
+    {
+      "dir": "right",
+      "frame": 4,
+      "bbox_src": [
+        177,
+        313
+      ]
+    },
+    {
+      "dir": "right",
+      "frame": 5,
+      "bbox_src": [
+        186,
+        284
+      ]
+    }
+  ]
+}

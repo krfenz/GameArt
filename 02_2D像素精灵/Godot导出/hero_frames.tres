@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=114 format=3]
+[gd_resource type="SpriteFrames" load_steps=102 format=3]
 
 [ext_resource type="Texture2D" path="res://Sprites/Player/Hero/hero_idle_sheet.png" id="tex_idle"]
 [ext_resource type="Texture2D" path="res://Sprites/Player/Hero/hero_walk_sheet.png" id="tex_walk"]
@@ -234,18 +234,6 @@ region = Rect2(144, 0, 48, 64)
 atlas = ExtResource("tex_attack")
 region = Rect2(192, 0, 48, 64)
 
-[sub_resource type="AtlasTexture" id="Atlas_attack_down_5"]
-atlas = ExtResource("tex_attack")
-region = Rect2(240, 0, 48, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas_attack_down_6"]
-atlas = ExtResource("tex_attack")
-region = Rect2(288, 0, 48, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas_attack_down_7"]
-atlas = ExtResource("tex_attack")
-region = Rect2(336, 0, 48, 64)
-
 [sub_resource type="AtlasTexture" id="Atlas_attack_up_0"]
 atlas = ExtResource("tex_attack")
 region = Rect2(0, 64, 48, 64)
@@ -265,18 +253,6 @@ region = Rect2(144, 64, 48, 64)
 [sub_resource type="AtlasTexture" id="Atlas_attack_up_4"]
 atlas = ExtResource("tex_attack")
 region = Rect2(192, 64, 48, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas_attack_up_5"]
-atlas = ExtResource("tex_attack")
-region = Rect2(240, 64, 48, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas_attack_up_6"]
-atlas = ExtResource("tex_attack")
-region = Rect2(288, 64, 48, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas_attack_up_7"]
-atlas = ExtResource("tex_attack")
-region = Rect2(336, 64, 48, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas_attack_right_0"]
 atlas = ExtResource("tex_attack")
@@ -298,18 +274,6 @@ region = Rect2(144, 128, 48, 64)
 atlas = ExtResource("tex_attack")
 region = Rect2(192, 128, 48, 64)
 
-[sub_resource type="AtlasTexture" id="Atlas_attack_right_5"]
-atlas = ExtResource("tex_attack")
-region = Rect2(240, 128, 48, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas_attack_right_6"]
-atlas = ExtResource("tex_attack")
-region = Rect2(288, 128, 48, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas_attack_right_7"]
-atlas = ExtResource("tex_attack")
-region = Rect2(336, 128, 48, 64)
-
 [sub_resource type="AtlasTexture" id="Atlas_attack_left_0"]
 atlas = ExtResource("tex_attack")
 region = Rect2(0, 192, 48, 64)
@@ -329,18 +293,6 @@ region = Rect2(144, 192, 48, 64)
 [sub_resource type="AtlasTexture" id="Atlas_attack_left_4"]
 atlas = ExtResource("tex_attack")
 region = Rect2(192, 192, 48, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas_attack_left_5"]
-atlas = ExtResource("tex_attack")
-region = Rect2(240, 192, 48, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas_attack_left_6"]
-atlas = ExtResource("tex_attack")
-region = Rect2(288, 192, 48, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas_attack_left_7"]
-atlas = ExtResource("tex_attack")
-region = Rect2(336, 192, 48, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas_react_down_0"]
 atlas = ExtResource("tex_react")
@@ -513,25 +465,25 @@ animations = [{
 "speed": 14.0
 },
 {
-"frames": [{"duration": 0.0833, "texture": SubResource("Atlas_attack_down_0")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_down_1")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_down_2")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_down_3")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_down_4")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_down_5")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_down_6")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_down_7")}],
+"frames": [{"duration": 0.0833, "texture": SubResource("Atlas_attack_down_0")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_down_1")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_down_2")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_down_3")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_down_4")}],
 "loop": false,
 "name": &"attack_down",
 "speed": 12.0
 },
 {
-"frames": [{"duration": 0.0833, "texture": SubResource("Atlas_attack_up_0")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_up_1")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_up_2")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_up_3")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_up_4")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_up_5")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_up_6")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_up_7")}],
+"frames": [{"duration": 0.0833, "texture": SubResource("Atlas_attack_up_0")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_up_1")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_up_2")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_up_3")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_up_4")}],
 "loop": false,
 "name": &"attack_up",
 "speed": 12.0
 },
 {
-"frames": [{"duration": 0.0833, "texture": SubResource("Atlas_attack_right_0")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_right_1")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_right_2")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_right_3")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_right_4")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_right_5")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_right_6")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_right_7")}],
+"frames": [{"duration": 0.0833, "texture": SubResource("Atlas_attack_right_0")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_right_1")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_right_2")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_right_3")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_right_4")}],
 "loop": false,
 "name": &"attack_right",
 "speed": 12.0
 },
 {
-"frames": [{"duration": 0.0833, "texture": SubResource("Atlas_attack_left_0")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_left_1")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_left_2")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_left_3")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_left_4")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_left_5")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_left_6")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_left_7")}],
+"frames": [{"duration": 0.0833, "texture": SubResource("Atlas_attack_left_0")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_left_1")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_left_2")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_left_3")}, {"duration": 0.0833, "texture": SubResource("Atlas_attack_left_4")}],
 "loop": false,
 "name": &"attack_left",
 "speed": 12.0
